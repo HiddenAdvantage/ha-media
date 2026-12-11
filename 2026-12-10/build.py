@@ -48,7 +48,16 @@ def circle_date(d, cx, cy, label, day, tag):
 def red_check(d, cx, cy):
     d.line([(cx - 45, cy), (cx - 12, cy + 38), (cx + 55, cy - 45)], fill=RED, width=18, joint="curve")
 
+HOOK_LEN = 0.5
+
+def hook_card():
+    img = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(img)
+    block(d, "EMPLOYEE MISSED THE DEADLINE AGAIN?", 78, 640, WHITE, "HOOK")
+    block(d, "Say this\u2026", 120, 960, GOLD, "HOOK")
+    return img
+
 def scene(t):
+    if t < HOOK_LEN: return hook_card(), 0, 1e9
     img = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(img)
     if t < 5.85:
         s = "A"; block(d, "Your employee missed the deadline.", 76, 520, WHITE, s)
@@ -125,7 +134,7 @@ for i in range(N):
 p.stdin.close(); p.wait()
 
 # cover = frame with both "Again." lines
-cov, _, _ = scene(5.0); cov.save(os.path.join(HERE, "missed-deadline-cover.jpg"), quality=92)
+cov = hook_card(); cov.save(os.path.join(HERE, "missed-deadline-cover.jpg"), quality=92)
 
 # safe-area check (pre-zoom boxes; zoom max 1.03 checked by scaling about the center)
 bad = []
