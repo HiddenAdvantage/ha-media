@@ -25,4 +25,4 @@ def tight(i,keep=.08,tempo=1.1):
   subprocess.run(['ffmpeg','-v','error','-y','-i',f'k{i}.wav','-af',f'atempo={tempo},loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000','-ac','1',f'v{i}.wav'],check=True)
   print(i,len(np.concatenate(out))/sr,sf.info(f'v{i}.wav').duration)
 import importlib
-tight(0,.08,1.0)
+tight(int(sys.argv[1]),.08,float(sys.argv[2]))
