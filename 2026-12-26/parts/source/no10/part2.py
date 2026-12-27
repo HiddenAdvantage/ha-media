@@ -1,6 +1,6 @@
 import sys
 from comp import *;from ink import *
-w=json.load(open('w.json'));S=lambda i:w[i]['start']-.04
+w=json.load(open('w_old.json'));nw=json.load(open('w.json'));J=json.load(open('j.json'));D=J['shift'];H0=J['H'];S=lambda i:w[i]['start']-.04
 A,BF,DU,AF,CT=8.7333,S(58),21.6667,33.1,41.6
 def B(t,x,y,z,s,u=.3,c=INK,an='middle',e=None,f='H',sw=2.4):
   q=T(t,x,y,z,s,u,c,f,an,e);q['a'].update({'stroke':c,'stroke-width':sw,'stroke-linejoin':'round'});return q
@@ -57,14 +57,31 @@ def capnavy(ws):
   return im
 O=[];s=35
 for q,fn in[(x,cap) for x in G1]+[(x,capnavy) for x in G2]+[(x,cap) for x in G3]:
-  O.append((A if s==35 else DU if s==88 else AF if s==133 else S(s),np.array(fn([x['text'].replace("'What",'“What').replace("now?'",'now?”').replace("'Nobody's","“Nobody's").replace("that'",'that”').replace("'I","“I") for x in w[s:q]]))));s=q
-AV2='av2.mp4';J=BF  # clip 2 = step+BEFORE, then AFTER
+  O.append((A if s==35 else DU if s==88 else AF if s==133 else S(s),np.array(fn([x['text'].replace("'What",'“What').replace("now?'",'now?”').replace("'Nobody's","“Nobody's").replace("that'",'that”').replace('that”s',"that's").replace("'I","“I") for x in w[s:q]]))));s=q
+AV2='av2.mp4'
+for q in e:
+  q['s']+=D
+  if q['e']:q['e']+=D
+O=[(t+D,o) for t,o in O];BR=O[0][0];DU+=D;AF+=D;CT+=D
+# the new bridge
+N=lambda i:nw[i]['start']-.04
+z=BR;m=N(41)
+e+=[rect(214,312,84,84,H0+.02,.2,r=10,e=z),B('Market research',326,378,80,H0+.1,.6,an='start',e=z)]
+e+=[B('Will people buy it?',540,506,72,N(24),.7,e=m),B('Skipped it?',540,620,72,N(29),.45,c=RED,e=m),B('This fix will help.',540,716,72,N(34),.6,c=GRN,e=m)]
+e+=[check(226,316,64,N(43),w=13,e=z)]
+def face(x,y,s,c,up):return [P(f"M{x},{y-56} a56,56 0 1 1 -1,0",s,.25,c=c,w=9,e=z),P(f"M{x-20},{y-16} L{x-20},{y-8}",s+.2,.08,c=c,w=11,e=z),P(f"M{x+20},{y-16} L{x+20},{y-8}",s+.24,.08,c=c,w=11,e=z),P(f"M{x-26},{y+(16 if up else 30)} Q{x},{y+(42 if up else 6)} {x+26},{y+(16 if up else 30)}",s+.3,.15,c=c,w=9,e=z)]
+e+=[B('Selling',362,494,72,N(47),.35,e=z)]+face(362,592,N(47)+.35,RED,0)+[B('uncomfortable',362,722,56,N(47)+.8,.4,c=RED,e=z)]
+e+=[B('New app',718,494,72,N(51),.35,e=z)]+face(718,592,N(53),GRN,1)+[B('comfortable',718,722,56,N(57),.45,c=GRN,e=z)]
+C=[];s=16
+for q in [20,24,29,34,37,41,45,48,53,56,59]:C.append((H0 if s==16 else N(s),np.array(cap([x['text'] for x in nw[s:q]]))));s=q
+O=C+O
 def frame(t,ink,V,G):
+  t+=.012
   if DU<=t<AF:g=np.full((H,W,3),255,np.uint8);h=1100
   else:
-    k=t-A if t<DU else t-AF+(DU-A);z=1.03 if t<DU else .95
+    k=t-H0 if t<DU else t-AF+(DU-H0);z=1.03 if t<DU else .95
     g=place(V[min(int(k*25+.001),len(V)-1)],G,z);h=760
-  g[:h]=over(g[:h],ink.at(t,h));return over(g,[o for q,o in O if q<=t+1e-6][-1])
+  g[:h]=over(g[:h],ink.at(t,h));return over(g,[o for q,o in O if q<=t][-1])
 def safe(ink):
   for b in ink.boxes():
     if not(188<=b[1] and b[3]<=892 and b[2]>=280):print('SAFE?',b)
@@ -76,6 +93,6 @@ if __name__=='__main__':
     o.save(sys.argv[1])
   else:
     p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360 p2v.mp4'.split(),stdin=subprocess.PIPE)
-    for n in range(262,1248):p.stdin.write(frame(n/30,ink,V,G).tobytes())
+    for n in range(116,round(CT*30)):p.stdin.write(frame(n/30,ink,V,G).tobytes())
     p.stdin.close();assert p.wait()==0
   ink.close()
