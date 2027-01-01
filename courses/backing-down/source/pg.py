@@ -24,7 +24,7 @@ def phone(x,y,rows,i=0,o=999,w=620):
 def build(day):
   S=lambda i:round(W[day][i]['start']-.05+PAD,3)
   sc=[];X=dict(F={},type=[],cnt=[],strike=[],ring=[])  # scenes: (start,bg,html)
-  cal=lambda i,o=999,mon=1:''.join(el(d,300+j*212+(56 if j==5 else 0),70,196,i+j*.05,o,'pop','c',f'height:150px;border-radius:24px;background:{"#F6C64C" if j==4 else "#fff"};font-size:46px;line-height:150px;box-shadow:0 10px 24px rgba(1,28,67,.14);') for j,d in enumerate(['MON','TUE','WED','THU','FRI','MON']))+el('Job due',300+4*212-22,236,240,i+.3,o,'pop','c red','height:88px;border-radius:20px;font-size:46px;line-height:88px;')
+  cal=lambda i,o=999,mon=1:''.join(el(d,300+j*212+(56 if j==5 else 0),70,196,i+j*.05,o,'pop','c',f'height:150px;border-radius:24px;background:{"#F6C64C" if j==4 else "#fff"};font-size:46px;line-height:150px;box-shadow:0 10px 24px rgba(1,28,67,.14);') for j,d in enumerate(['MON','TUE','WED','THU','FRI','<div style="line-height:54px;padding-top:21px">NEXT<br>WED</div>']))+el('Job due',300+4*212-22,236,240,i+.3,o,'pop','c red','height:88px;border-radius:20px;font-size:46px;line-height:88px;')
   if day=='d1':
     a=0
     h=FL+f'<svg class=a width=1920 height=1080 style="left:0;top:0">{man("me",400,430,1.7,"#F0BE98",H1,"#1d3a6e",0,B1)}{DK}</svg>'
@@ -44,12 +44,12 @@ def build(day):
     h+=dots+el(CK(170,'#F6C64C').replace('stroke="#fff"','stroke="#011C43"'),110+4*212,500,None,S(75),k='pop')+el('Today, just catch one.',110,770,1700,S(75),cls='bub navy c',st=fs(84,110))
     sc.append((S(54)-.05,IV,h))
     q=S(97)-.1
-    h=phone(1180,60,[('What happened','f0',108),('What I felt','f1',62),('What I actually thought before they reacted','f2',108),('What I did or said instead','f3',62)],S(77)-.1)
+    h=phone(1180,60,[('What happened','f0',108),('What I felt','f1',62),('What I actually thought before they reacted','f2',108),('What I did or said instead','f3',108)],S(77)-.1)
     h+=el('Wait for a real one.',110,130,None,S(77),q,st=fs(96))+el('Don’t dig up an old one.',110,320,None,S(82),q,st=fs(66,None,'#B81D1D'))+el('You won’t remember exactly<br>what you were thinking.',110,440,None,S(88),q,st=fs(58,70))
     h+=el('Right after it happens,<br>write down two things:',110,100,None,S(97),st=fs(70,84))
     h+=step(1,'What did you actually think?',110,330,980,S(114),h=150,f=50)+step(2,'What did you do instead?',110,520,980,S(123),h=150,f=50)
     h+=el('The gap between them is<br>what we work on in Day 2.',110,750,980,S(129),cls='bub navy',st=fs(60,74))
-    X['type']+=[['f0','An employee said Friday isn’t enough time.',S(105),1.4],['f1','Guilt',S(109),.4],['f2','Friday is realistic. I need it by Friday.',S(117),1.2],['f3','I said Monday’s fine.',S(125),.9]]
+    X['type']+=[['f0','An employee said Friday isn’t enough time.',S(105),1.4],['f1','Guilt',S(109),.4],['f2','Friday is realistic. I need it by Friday.',S(117),1.2],['f3','I said next Wednesday’s fine.',S(125),.9]]
     sc.append((S(77)-.05,IV,h))
     q=S(187)-.1
     h=RCN+el(f'<img src="{im("w1.jpg")}" style="width:100%;display:block;border-radius:14px">',90,300,390,S(144),q,k='pop',st='box-shadow:0 20px 50px rgba(0,0,0,.45);border-radius:14px;')+el('Your Day 1 worksheet',90,150,None,S(144),q,st=fs(66,None,'#F6C64C'))
@@ -62,10 +62,10 @@ def build(day):
     h+=el('<div style="font-size:42px;color:#5b6880">Less than 72 hours, no catch yet?</div>Stop here. Come back<br>when you catch one.',110,150,940,S(12),cls='card',st='padding:38px 50px 44px;'+fs(62,76))
     h+=el('<div style="font-size:42px;color:#5b6880">Longer than 72 hours?</div>Go to <span style="color:#B81D1D">page 4</span> and pick<br>a practice moment.',110,540,940,S(36),cls='card',st='padding:38px 50px 44px;'+fs(62,76))
     sc.append((0,SAP,h))
-    h=phone(1190,60,[('What happened','f0',108),('What I felt','f1',62),('What I actually thought before they reacted','f2',108),('What I did or said instead','f3',62)],S(59)-.2,S(106)-.1)
+    h=phone(1190,60,[('What happened','f0',108),('What I felt','f1',62),('What I actually thought before they reacted','f2',108),('What I did or said instead','f3',108)],S(59)-.2,S(106)-.1)
     q=S(106)-.1
     h+=el('What did you<br>actually think?',110,120,None,S(59),q,st=fs(100,112))+el('Turn it into<br>one short sentence.',110,420,None,S(72),S(97)-.1,st=fs(72,86,'#003882'))+el('“I need it<br>by Friday.”',110,440,900,S(101),q,'pop','bub wh',fs(120,132)+'padding:44px 56px;')
-    X['type']+=[['f0','An employee said Friday isn’t enough time.',S(59),.01],['f1','Guilt',S(59),.01],['f2','Friday is realistic. I need it by Friday.',S(59),.01],['f3','I said Monday’s fine.',S(59),.01]];X['hl']=['f2',S(64)]
+    X['type']+=[['f0','An employee said Friday isn’t enough time.',S(59),.01],['f1','Guilt',S(59),.01],['f2','Friday is realistic. I need it by Friday.',S(59),.01],['f3','I said next Wednesday’s fine.',S(59),.01]];X['hl']=['f2',S(64)]
     h+=el('Your holding line',0,130,1920,S(124),cls='c',st=fs(92,None,'#003882'))
     h+=el('“I hear you, and',158,390,None,S(108),k='left',cls='bub navy',st=fs(76,104)+'border-radius:36px 0 0 36px;')+el('I need it by Friday.”',888,390,None,S(106),cls='bub wh',st=fs(76,104)+'border-radius:0 36px 36px 0;')
     h+=el(CK(90)+'<span style="margin-left:28px">You heard them.</span>',190,690,None,S(128),st='display:flex;align-items:center;'+fs(64))+el(CK(90)+'<span style="margin-left:28px">You told them where you stand.</span>',190,830,None,S(131),st='display:flex;align-items:center;'+fs(64))
@@ -101,10 +101,16 @@ def build(day):
     q=S(347)-.1
     h=RC+el(f'<img src="{im("w2.jpg")}" style="width:100%;display:block;border-radius:14px">',90,300,390,S(329),q,k='pop',st='box-shadow:0 20px 50px rgba(0,0,0,.35);border-radius:14px;')+el('Your Day 2 worksheet',90,150,None,S(329),q,st=fs(66,None,'#F6C64C'))
     h+=step(1,'Page 1: build your holding line',520,330,560,S(333),q,h=170,f=40)+step(2,'Type it into your Catch Log',520,540,560,S(340),q,h=170,f=42)
-    h+=el('Next time somebody<br>pushes back:',110,100,None,S(347),st=fs(68,80,'#fff'))
-    for n,(t,i) in enumerate((('Name the feeling',352),('Breathe out',355),('Say your line once',358),('Write down what happened',362))):h+=step(n+1,t,110,310+n*170,900,S(i),h=140,f=54)
+    h+=el('Next time somebody<br>pushes back:',110,100,None,S(347),S(367)-.1,st=fs(68,80,'#fff'))
+    q=S(367)-.1
+    for n,(t,i) in enumerate((('Name the feeling',352),('Breathe out',355),('Say your line once',358),('Write down what happened',362))):h+=step(n+1,t,110,310+n*170,900,S(i),q,h=140,f=50)
+    q2=S(388)-.1
+    h+=el('Give yourself<br>time to practice.',110,170,None,S(367),q2,st=fs(96,110,'#fff'))+el('Try it in a real moment<br>before we make it<br>automatic.',110,480,900,S(374),q2,cls='card',st='padding:44px 50px;white-space:nowrap;'+fs(60,78))
+    h+=el('Come back for Day 3',110,110,None,S(388),st=fs(82,96,'#F6C64C'))
+    h+=el(CK(84)+'<span style="margin-left:28px">After you use your line once</span>',110,270,920,S(393),cls='card',st='display:flex;align-items:center;white-space:nowrap;padding:34px 40px;'+fs(48))+el(CK(84)+'<span style="margin-left:28px">Or after 72 hours</span>',110,450,920,S(399),cls='card',st='display:flex;align-items:center;white-space:nowrap;padding:34px 40px;'+fs(48))+el('whichever comes first',110,620,None,S(404),st=fs(52,64,'#fff'))
+    h+=el('You’ll learn to make this<br>an automatic response.',110,760,920,S(407),k='pop',st='background:#F6C64C;border-radius:36px;padding:34px 50px;'+fs(62,76))
     sc.append((S(329)-.05,SAP,h))
-    av=[('d2a',0,S(59)-.05,1470,.92,0,0),('d2b',S(165)-.05,S(227)-.05,430,.92,-1,48.45),('d2c',S(329)-.05,999,1470,.92,1,94.75)]
+    av=[('d2a',0,S(59)-.05,1470,.92,0,0),('d2b',S(165)-.05,S(227)-.05,430,.92,-1,48.45),('d2c',S(329)-.05,999,1470,.92,1,94.68)]
   if day=='d3':
     q=S(6)-.1
     h=RC+el(f'<img src="{logo}" style="width:430px">',110,96,None,0,q)+el('Day 3',110,330,None,.1,q,st=fs(60,None,'#F6C64C'))+el('Make It<br>Automatic',104,410,None,.2,q,st=fs(158,168,'#fff')+'letter-spacing:-3px;')
